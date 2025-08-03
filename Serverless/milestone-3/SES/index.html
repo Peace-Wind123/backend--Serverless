@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Order Confirmation</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f7f9fc;
+      margin: 0;
+      padding: 0;
+    }
+    .email-container {
+      max-width: 600px;
+      margin: 0 auto;
+      background-color: #ffffff;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    .header {
+      text-align: center;
+      padding-bottom: 20px;
+    }
+    .header h1 {
+      color: #2c3e50;
+    }
+    .content {
+      font-size: 16px;
+      color: #34495e;
+      line-height: 1.6;
+    }
+    .content strong {
+      color: #2c3e50;
+    }
+    .footer {
+      margin-top: 30px;
+      font-size: 14px;
+      color: #7f8c8d;
+      text-align: center;
+    }
+    .footer a {
+      color: #3498db;
+      text-decoration: none;
+    }
+    @media (max-width: 600px) {
+      .email-container {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="email-container">
+    <div class="header">
+      <h1>Order Confirmed</h1>
+    </div>
+    <div class="content">
+      <p>Hi ,{{name}}</p>
+      <p>Thank you for your order!</p>
+      <p>Your order <strong></strong> placed on <strong>dtem</strong> has been successfully confirmed.</p>
+      <p>We will notify you once your order is shipped.</p>
+    </div>
+    <div class="footer">
+      <p>&copy; 2025 Your Company Name. All rights reserved.</p>
+    </div>
+  </div>
+</body>
+</html>

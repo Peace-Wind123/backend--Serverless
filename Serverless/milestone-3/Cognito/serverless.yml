@@ -1,0 +1,63 @@
+service: milestone-3-cognito
+
+frameworkVersion: '3'
+
+provider:
+  name: aws
+  runtime: nodejs18.x
+  region: ap-south-1
+  environment:
+    USER_POOL_ID: !Ref CognitoUserPool
+    USER_POOL_CLIENT_ID: !Ref CognitoUserPoolClient
+  iam:
+    role: 
+      statements:
+        - Effect: Allow
+          Action: "*"
+          Resource: "*"
+
+functions:
+  signup:
+    handler: handler.signup
+    events:
+      - http:
+          path: /signup
+          method: post
+          cors: true
+
+  signin:
+    handler: handler.signin
+    events:
+      - http:
+          path: /signin
+          method: post
+          cors: true
+
+resources:
+  Resources:
+    CognitoUserPool:
+      Type: AWS::Cognito::UserPool
+      Properties:
+        UserPoolName: myUserPool
+        UsernameAttributes:
+          - email
+        AutoVerifiedAttributes:
+          - email
+        Policies:
+          PasswordPolicy:
+            MinimumLength: 6
+            RequireUppercase: false
+            RequireLowercase: false
+            RequireNumbers: false
+            RequireSymbols: false
+
+    CognitoUserPoolClient:
+      Type: AWS::Cognito::UserPoolClient
+      Properties:
+        ClientName: myUserPoolClient
+        UserPoolId: !Ref CognitoUserPool
+        GenerateSecret: false
+        ExplicitAuthFlows:
+          - USER_PASSWORD_AUTH
+          - ADMIN_NO_SRP_AUTH
+

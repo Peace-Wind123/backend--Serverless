@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>WebSocket Test</title>
+</head>
+<body>
+  <h1>WebSocket Client</h1>
+  <button onclick="connect()">Connect</button>
+  <button onclick="send()">Send Message</button>
+  <button onclick="disconnect()">Disconnect</button>
+  <pre id="output"></pre>
+
+  <script>
+    let socket;
+
+    function connect() {
+      socket = new WebSocket("wss://alp65e0uk6.execute-api.ap-south-1.amazonaws.com/dev");
+
+      socket.onopen = () => log("✅ Connected");
+      socket.onmessage = (event) => log("📩 Message from server: " + event.data);
+      socket.onclose = () => log("❌ Disconnected");
+      socket.onerror = (error) => log("❗ Error: " + error.message);
+    }
+
+    function send() {
+      const msg = {
+        action: "sendMessage", // this matches your route
+        message: "Hello from client!"
+      };
+      socket.send(JSON.stringify(msg));
+      log("📤 Sent message: " + msg.message);
+    }
+
+    function disconnect() {
+      socket.close();
+    }
+
+    function log(msg) {
+      document.getElementById("output").textContent += msg + "\n";
+    }
+  </script>
+</body>
+</html>

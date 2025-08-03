@@ -1,0 +1,32 @@
+service: milestone-3-ses
+frameworkVersion: '3'
+
+provider:
+  name: aws
+  runtime: nodejs18.x
+  region: ap-south-1
+  iam:
+    role: 
+      statements:
+        - Effect: Allow
+          Action:
+            - "ses:SendTemplatedEmail"
+          Resource: "*"
+
+functions:
+  send-email:
+    handler: SES/index.handler
+    events:
+      - httpApi:
+          path: /ses
+          method: post
+
+resources:
+  Resources:
+   AdminRequestUpload:
+      Type: AWS::SES::Template
+      Properties:
+        Template:
+          HtmlPart: ${file(./index.html)}
+          SubjectPart: Milestone-serveless-3
+          TemplateName: milestone-serveless

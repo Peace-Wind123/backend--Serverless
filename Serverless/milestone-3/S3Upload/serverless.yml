@@ -1,0 +1,33 @@
+service: milestone-3-s3
+frameworkVersion: '3'
+
+provider:
+  name: aws
+  runtime: nodejs18.x
+  region: ap-south-1
+  iam:
+    role: 
+      statements:
+        - Effect: Allow
+          Action: "*"
+          Resource: "*"
+  environment:
+      S3_BUCKET_NAME: sushmithaj-2001-29-06
+      S3_BUCKET_REGION: ap-south-1
+
+functions:
+  send-email:
+    handler: S3Upload/index.handler
+    events:
+      - httpApi:
+          path: /S3Upload
+          method: post
+
+
+
+resources:
+  Resources:
+   AdminRequestUpload:
+      Type: AWS::S3::Bucket
+      Properties:
+        BucketName: sushmithaj-2001-29-06
